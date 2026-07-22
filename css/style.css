@@ -1,0 +1,472 @@
+/* ==========================================================================
+   Starbucks Clone Stylesheet
+   Basic & Simple CSS (First-Year Student Friendly)
+   ========================================================================== */
+
+/* Load Official Starbucks Font */
+@font-face {
+  font-family: 'SoDoSans';
+  src: url('../fonts/SoDoSans-Regular.woff') format('woff');
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: 'SoDoSans';
+  src: url('../fonts/SoDoSans-Bold.woff') format('woff');
+  font-weight: 700;
+}
+
+/* Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'SoDoSans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #ffffff;
+  color: #000000;
+  line-height: 1.5;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Background Overlay when Mobile Drawer is Open */
+.menu-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 150;
+}
+
+.menu-overlay.active {
+  display: block;
+}
+
+/* ==================== HEADER & NAVBAR ==================== */
+.navbar {
+  width: 100%;
+  height: 100px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e0e0e0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 40px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.logo-img {
+  width: 52px;
+  height: 52px;
+  vertical-align: middle;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 32px;
+}
+
+.nav-links a {
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #000000;
+}
+
+.nav-links a:hover {
+  color: #006241;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.store-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #000000;
+}
+
+.store-link:hover {
+  color: #006241;
+}
+
+/* Buttons */
+.btn {
+  font-size: 15px;
+  font-weight: 700;
+  padding: 8px 20px;
+  border-radius: 50px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-signin {
+  background-color: transparent;
+  color: #000000;
+  border: 1px solid #000000;
+}
+
+.btn-signin:hover {
+  background-color: rgba(0, 0, 0, 0.06);
+}
+
+.btn-join {
+  background-color: #000000;
+  color: #ffffff;
+  border: 1px solid #000000;
+}
+
+.btn-join:hover {
+  background-color: #333333;
+}
+
+/* Hamburger Toggle Button */
+.hamburger-menu {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 36px;
+  height: 36px;
+  padding: 4px;
+}
+
+.hamburger-menu .bar {
+  width: 100%;
+  height: 2px;
+  background-color: #000000;
+}
+
+/* ==================== MOBILE DRAWER ==================== */
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 80%;
+  max-width: 360px;
+  height: 100vh;
+  background-color: #ffffff;
+  z-index: 200;
+  transition: right 0.3s ease;
+  padding: 24px 32px 40px 32px;
+  box-shadow: -2px 0 10px rgba(0, 0, 0, 0.15);
+  overflow-y: auto;
+}
+
+.mobile-drawer.active {
+  right: 0;
+}
+
+/* Drawer Header with Cross Exit Button */
+.drawer-header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 24px;
+}
+
+.close-btn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background-color: transparent;
+  color: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.close-btn:hover {
+  opacity: 0.7;
+}
+
+.drawer-nav {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.drawer-nav a {
+  font-size: 22px;
+  font-weight: 600;
+  color: #000000;
+}
+
+.drawer-divider {
+  border: none;
+  border-top: 1px solid #e0e0e0;
+  margin: 32px 0;
+}
+
+.drawer-buttons {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.drawer-store-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #000000;
+}
+
+/* ==================== ANNOUNCEMENT BANNER ==================== */
+.banner {
+  max-width: 1440px;
+  margin: 32px auto;
+  padding: 0 40px;
+}
+
+.banner-box {
+  background-color: #1e3932;
+  color: #ffffff;
+  padding: 36px 24px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.banner-box h2 {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.banner-btn {
+  border: 1px solid #ffffff;
+  color: #ffffff;
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.banner-btn:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* ==================== PROMO CARDS ==================== */
+.card {
+  max-width: 1440px;
+  margin: 0 auto 32px auto;
+  padding: 0 40px;
+  display: flex;
+}
+
+.card-reverse {
+  flex-direction: row-reverse;
+}
+
+.card-image {
+  width: 50%;
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-text {
+  width: 50%;
+  background-color: #006241;
+  color: #ffffff;
+  padding: 56px 40px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-text h2 {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 24px;
+}
+
+.card-text p {
+  font-size: 19px;
+  max-width: 480px;
+  margin-bottom: 32px;
+}
+
+.card-btn {
+  border: 1px solid #ffffff;
+  color: #ffffff;
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.card-btn:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* ==================== FOOTER ==================== */
+.footer {
+  background-color: #ffffff;
+  border-top: 1px solid #e0e0e0;
+  padding: 48px 0 64px 0;
+  margin-top: 48px;
+}
+
+.footer-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.footer-links-grid {
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.footer-column {
+  flex: 1;
+  min-width: 180px;
+}
+
+.footer-column h3 {
+  font-size: 19px;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+.footer-column ul {
+  list-style: none;
+}
+
+.footer-column li {
+  margin-bottom: 16px;
+}
+
+.footer-column a {
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.58);
+}
+
+.footer-column a:hover {
+  color: #000000;
+}
+
+.divider {
+  border-top: 1px solid #e0e0e0;
+  margin: 32px 0;
+}
+
+.social-icons {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.social-btn {
+  width: 34px;
+  height: 34px;
+  background-color: #000000;
+  color: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.legal-links {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.legal-links a {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.legal-links a:hover {
+  text-decoration: underline;
+}
+
+.copyright {
+  font-size: 13px;
+  color: rgba(0, 0, 0, 0.58);
+}
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+@media (max-width: 992px) {
+  .card, .card-reverse {
+    flex-direction: column;
+  }
+
+  .card-image, .card-text {
+    width: 100%;
+  }
+
+  .banner-box {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-links, .nav-right .store-link, .nav-right .btn-signin, .nav-right .btn-join {
+    display: none;
+  }
+
+  .hamburger-menu {
+    display: flex;
+  }
+
+  .footer-links-grid {
+    flex-direction: column;
+  }
+}
